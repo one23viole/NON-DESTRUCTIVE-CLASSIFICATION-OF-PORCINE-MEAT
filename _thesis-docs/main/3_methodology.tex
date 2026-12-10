@@ -39,7 +39,7 @@ The pork samples will primarily be obtained from the researchers' available pigg
 
 To minimize variations unrelated to biological age, the researchers will aim to obtain meat samples from a consistent anatomical region. The longissimus thoracis et lumborum, commonly known as the loin muscle, will be considered as the preferred sampling location because it has been examined in previous research involving porcine muscle characteristics and meat quality \cite{park_comparative_2024}, \cite{song_muscle_2020}, \cite{damez_meat_2008}, \cite{yang_development_2009}, \cite{castro-giraldez_microwave_2010}. All specimens will undergo the same standardized handling and measurement procedures. The study will focus on fresh, chilled, never-frozen pork to reduce the possible influence of different storage treatments on bio-capacitance measurements.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.55\textwidth]{fig3-1.png}
 	\caption{Pork Loin (Longissimus thoracis et lumborum)}
@@ -73,7 +73,7 @@ The hardware design focuses on the electrode interface, capacitance measurement 
 
 This section presents the major hardware components of the proposed non-invasive porcine biological age classification system and their functions.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-2.png}
 	\caption{Exploded View with Labels of the Device}
@@ -98,42 +98,42 @@ This section presents the major hardware components of the proposed non-invasive
 
 (11) Push Button. The push button serves as the manual control for initiating a capacitance measurement session. Pressing the button instructs the ESP32 to begin the measurement procedure when the required operating conditions are satisfied.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-3.png}
 	\caption{Left-side view with Dimensions of the Device}
 	\label{fig: figure3.3}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.86\textwidth]{fig3-4.png}
 	\caption{Right-side view with Dimensions of the Device}
 	\label{fig: figure3.4}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.92\textwidth]{fig3-5.png}
 	\caption{Top and Bottom View with Dimensions of the Device}
 	\label{fig: figure3.5}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-6.png}
 	\caption{Front and Rear View with Dimensions of the Device}
 	\label{fig: figure3.6}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-7.png}
 	\caption{Schematic Diagram of the Device}
 	\label{fig: figure3.7}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-8.png}
 	\caption{System Block Diagram}
@@ -157,7 +157,7 @@ This section describes the software components responsible for controlling the s
 
 The software components will operate together to support the measurement process, from sensor initialization and data acquisition to biological age classification and result storage.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.88\textwidth]{fig3-9.png}
 	\caption{Onboarding Pages}
@@ -166,7 +166,7 @@ The software components will operate together to support the measurement process
 
 The onboarding page introduces users to the core function of the mobile application AI-powered bio-capacitance sensing for porcine biological age assessment. When the app is launched for the first time, a system prompt appears asking the user to enable Bluetooth, which is required to pair with the ESP32-based sensing device. Users may choose either to allow or deny this permission, with successful pairing enabling real-time data transmission from the hardware. After reviewing the introductory screens, users proceed by tapping the “Get Started” button (1), which transitions them into the main interface of the application. This onboarding flow ensures that first-time users understand the purpose of the system and complete the necessary permission setup before taking measurements
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.4\textwidth]{fig3-10.png}
 	\caption{Homepage}
@@ -175,7 +175,7 @@ The onboarding page introduces users to the core function of the mobile applicat
 
 The homepage interface is organized into seven key elements for clear and efficient interpretation of the device output. (1) The top section displays the current connection status of the module, confirming whether the sensing device is actively paired with the application. (2) The central gauge visualizes the received signal strength in dBm, enabling users to verify communication quality. (3) Directly below the gauge is the signal strength description, which provides a clear interpretation of the dBm reading by indicating how strong or weak the connection is. (4) A dedicated Start Assessment button allows the user to start a new measurement session. (5) The View History option provides access to previously logged assessments for traceability and comparative analysis. (6) The View Samples button routes the user to the page that shows the saved samples and their corresponding readings. (7) The Settings button at the top right provides access to the application settings. This structured interface ensures that users can quickly view device connectivity, signal reliability, and the resulting data.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.96\textwidth]{fig3-11.png}
 	\caption{Evaluation Page}
@@ -184,7 +184,7 @@ The homepage interface is organized into seven key elements for clear and effici
 
 The system acquires the Capacitance Reading (1) in picofarads (pF), which serves as the primary input. Next, the interface verifies the reading's reliability by displaying the Contact Pressure status (2). The machine learning outcome is then visually presented to the user through an Evaluation Card (3) categorized by biological age class (e.g., "PIGLET") and displayed alongside a visual representation of the sample. For data management, the user can use the Save Result button (4) to log the current assessment or initiate a New Test (5) to begin another reading. Additionally, the back button at the top left ensures seamless navigation within the system.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.36\textwidth]{fig3-12.png}
 	\caption{Data Management and Saving Options}
@@ -193,7 +193,7 @@ The system acquires the Capacitance Reading (1) in picofarads (pF), which serves
 
 If the user decides to save the result, a dialogue box will appear presenting the available save options. The dialogue box is separated into two sections; the first section includes a text field (1) where the user can enter a custom label for the sample being evaluated and save (2) it as a new sample. The second section includes a button (3) that will display another dialogue box containing existing samples where the current result can be appended. Each saved sample can contain one or multiple readings, and each reading will have a unique ID.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.4\textwidth]{fig3-13.png}
 	\caption{Readings History}
@@ -202,7 +202,7 @@ If the user decides to save the result, a dialogue box will appear presenting th
 
 The Readings History interface provides a comprehensive and persistent record of all bio-capacitance tests, serving as a vital tool for longitudinal analysis and quality control tracking. The interface includes sorting options at the top, enabling users to reorder records by date (1), sample (2), or category (3), which enhances data accessibility and comparison. Readings are organized chronologically under date groupings (5), which also display the total number of readings taken that day (4). Each individual reading record displays detailed information, including the capacitance value, the sample label, the time the measurement was taken, a unique reading ID, and a color-coded status tag indicating the classification (e.g., PIGLET, MARKET PIG, CULL SOW). By linking every electrical measurement to a clear classification, the Readings History page allows users to efficiently review, verify, and track the progression of past assessments with clarity and consistency.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.8\textwidth]{fig3-14.png}
 	\caption{Utility and Settings Page}
@@ -211,7 +211,7 @@ The Readings History interface provides a comprehensive and persistent record of
 
 The application provides dedicated screens for both application configuration and device pairing. The Model Selection screen provides the necessary configuration for the application's inference engine, allowing users to choose between different machine learning models such as XGBoost (1), Random Forest (2), or Support Vector Machine (3). Once a model is selected, the user can apply the new configuration using the Save Changes button (4). For hardware connectivity, the Bluetooth Scanner screen searches for nearby equipment, visually indicated by an active scanning animation (7). The system identifies specific Bluetooth devices as sensors displayed in the available devices list (8) using device IDs defined in the sensor device’s firmware. A dedicated button (9) at the bottom of the screen allows the user to stop or restart the scanning process for available Bluetooth devices.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.37\textwidth]{fig3-15.png}
 	\caption{Model Selection Page}
@@ -220,7 +220,7 @@ The application provides dedicated screens for both application configuration an
 
 The Model Selection page allows the user to select the machine learning model to use for inference. Users can choose between available models—such as XGBoost (1), Random Forest (2), and Support Vector Machine (3)using the provided radio buttons. Different metrics for each machine learning model are displayed to provide insights on the accuracy, inference speed, and overall performance of the model in classifying pork age category. Finally, a Save Changes button (4) allows the user to apply the chosen machine learning model for future assessments.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.33\textwidth]{fig3-16.png}
 	\caption{Configuration Settings}
@@ -229,7 +229,7 @@ The Model Selection page allows the user to select the machine learning model to
 
 Figure shows the configuration page for data retention, measurement, and connectivity settings. Under the Data Retention section (1), the user can choose how many days unsaved readings will be retained in local storage using the three dedicated option buttons (1 day, 2 days, or 3 days). In the Measurement section (2), the user can use toggle switches to customize the assessment display. This includes showing the baseline capacitance value for compensation, the differential pF to display changes from the baseline, and the stability indicator to require a stable contact signal during readings. Under the Connectivity section (3), the user can configure Bluetooth behavior, such as enabling auto-connect to the last paired scanner and choosing whether to connect automatically upon app launch. Finally, a Save Changes button (4) at the bottom allows the user to apply and store their updated configurations
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.9\textwidth]{fig3-17.png}
 	\caption{Sample(s) Readings Screen}
@@ -238,7 +238,7 @@ Figure shows the configuration page for data retention, measurement, and connect
 
 Figure shows the pages for displaying saved capacitance readings across three primary interfaces. On the main Samples page (left), a summary header displays the total number of samples and saved readings (1). Users can locate specific records using the search bar (2). Each sample is listed as a selectable entry (3) that routes to its specific readings visualization page. A Generate CSV button (4) is also available here to export the bulk data. When a sample is selected, the user is taken to the Sample readings page (middle). The most recent measurement is highlighted at the top as the latest reading (5). Users can toggle between viewing formats using the List (6) and Graph (7) buttons. In the active List view, historical readings are displayed chronologically—newest first (8) with each entry detailing the capacitance value, time taken, and classification. A Generate CSV button (also labeled 5 in the mockup) is provided at the bottom to export this specific sample's data. If the user selects the Graph toggle (11), the interface switches to a visual layout (right). The latest reading remains visible at the top (9), while the List toggle (10) becomes inactive. The data is displayed as a continuous line graph (12), visualizing the capacitance measurement trend over time. Below the graph, an illustrative model threshold legend (13) provides the specific pF ranges that define each classification category (e.g., Piglet, Market pig, Cull sow). Finally, a dedicated Generate CSV button (14) allows the user to export the data directly from the graph view.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.96\textwidth]{fig3-18.png}
 	\caption{Mobile Application Operation Flowchart}
@@ -305,7 +305,7 @@ The repeated readings will be used to examine measurement repeatability and obta
 
 An initial pilot test involving a limited number of samples from each category will be conducted before the main experiment to determine whether the selected measurement procedures produce stable and usable capacitance readings.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-19.png}
 	\caption{Hardware Setup}
@@ -323,7 +323,7 @@ The ESP32 will coordinate data acquisition, process the sensor readings, and dis
 
 Before testing, the device will undergo initialization and baseline calibration. During each measurement session, the sensing probe will be positioned at the designated measurement location, and the specimen will undergo five repeated capacitance measurements. The measurements will be accepted according to the established contact and stability conditions.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.92\textwidth]{fig3-19b.png}
 	\caption{Hardware Measurement Process Flowchart}
@@ -335,7 +335,7 @@ Before testing, the device will undergo initialization and baseline calibration.
 
 \textbf{}The software setup will consist of the ESP32 firmware, BLE communication interface, Flutter mobile application, machine-learning classification module, and local data storage system. Upon startup, the ESP32 firmware will initialize the connected sensors and perform the required baseline calibration. When a measurement session is initiated, the firmware will acquire capacitance readings from the FDC1004 and supporting measurements from the temperature and force sensors. The acquired values will undergo basic filtering and validation before transmission. The processed readings will be transmitted to the Flutter mobile application through BLE. The application will receive and organize the measurements under the corresponding specimen identification code. Five repeated readings will be used to calculate the representative capacitance value for classification. The selected machine-learning model will analyze the processed measurement and generate a predicted biological age category. The application will display the classification result and provide an option to save the assessment in the local database.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.63\textwidth]{fig3-20.png}
 	\caption{Software Setup Process}
@@ -353,7 +353,7 @@ Upon reception, the mobile application will organize the five repeated capacitan
 
 For model development, the collected dataset will undergo preprocessing, training, and validation. The selected model will be evaluated using previously unseen specimens, and its predictions will be compared with verified biological age labels to determine accuracy, precision, recall, and F1-score.
 
-\begin{figure}[h!]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1.0\textwidth]{fig3-21.png}
 	\caption{Data Transmission and Storage Process Flowchart}
