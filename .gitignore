@@ -17,10 +17,10 @@
 *.synctex.gz
 *.fls
 *.fdb_latexmk
-build/
 
-# compiled PDFs (rebuild from source)
-*.pdf
+# thesis build output: keep only the PDF
+_thesis-docs/build/*
+!_thesis-docs/build/*.pdf
 
 # build logs from the test builds
 pass*.txt
