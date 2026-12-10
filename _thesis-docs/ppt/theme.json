@@ -1,0 +1,19 @@
+{
+  "name": "MEATRICS",
+  "headFontFace": "Cambria",
+  "bodyFontFace": "Calibri",
+  "colors": {
+    "dk1": "1C2430",
+    "lt1": "FFFFFF",
+    "dk2": "0F2436",
+    "lt2": "EDF2F5",
+    "accent1": "0E8A95",
+    "accent2": "2F8F57",
+    "accent3": "A9740C",
+    "accent4": "C2404E",
+    "accent5": "4B4FA8",
+    "accent6": "5F6B78",
+    "hlink": "0E8A95",
+    "folHlink": "4B4FA8"
+  }
+}
