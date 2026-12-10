@@ -1,0 +1,562 @@
+%--------------------------------------------------------------------------
+% Chapter 3: Methodology
+%--------------------------------------------------------------------------
+
+\chapter{Methodology}
+\label{chap: methodology}
+
+\section{Introduction}
+\label{sec: 3.1}
+
+This chapter presents the methodology that will be followed in developing and evaluating the proposed non-destructive pork classification system using bio-capacitance sensing. It discusses the pork samples to be used, the design of the hardware and software components, the experimental setup, the criteria for labeling the pork categories, and the machine learning models that will be applied.
+
+\textbf{Research Workflow}
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{4.65cm} >{\raggedright\arraybackslash}p{4.65cm} >{\raggedright\arraybackslash}p{4.65cm} }
+	\caption{Input-Process-Output Diagram (IPO)}
+	\label{tab: table3.1}\\
+	\toprule
+	\textbf{Input} & \textbf{Process} & \textbf{Output} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Input} & \textbf{Process} & \textbf{Output} \\
+	\midrule
+	\endhead
+	\textbullet~Capacitance measurements from pork samples representing three biological age categories (piglets, regular market pigs, and mature cull sows). & \textbullet~Processing and analysis of the collected measurements \newline \textbullet~application of different classification models to identify patterns associated with the three biological age categories. & \textbullet~Functional bio-capacitance sensing system. \newline \textbullet~Bio-capacitance measurement dataset from the three pork categories. \newline \textbullet~Verified biological age information and collected bio-capacitance measurements from the pork samples. \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+\section{Pork Sample Used in the Study}
+\label{sec: 3.2}
+
+The study will utilize porcine meat samples representing three biological age categories: immature (piglets), prime (regular market pigs), and mature (cull sows). The selection of these categories is based on differences in the physiological development of pigs, particularly changes in skeletal muscle structure, connective tissue, intramuscular fat deposition, and tissue composition. Previous studies have demonstrated that porcine growth and maturation are associated with changes in muscle characteristics and meat quality \cite{liao_carcass_2025}, \cite{li_muscle_2024}, \cite{rimmer_skeletal_2024}. These differences provide a biological basis for examining the potential relationship between pork tissue development and its measurable electrical properties.
+
+The pork samples will primarily be obtained from the researchers' available piggery resources and other identifiable sources when necessary. Each specimen will preferably originate from a different pig to increase the number of independent biological observations. The biological age category of each specimen will be verified through available farm records, including the chronological age and production history of the source animal.
+
+To minimize variations unrelated to biological age, the researchers will aim to obtain meat samples from a consistent anatomical region. The longissimus thoracis et lumborum, commonly known as the loin muscle, will be considered as the preferred sampling location because it has been examined in previous research involving porcine muscle characteristics and meat quality \cite{park_comparative_2024}, \cite{song_muscle_2020}, \cite{damez_meat_2008}, \cite{yang_development_2009}, \cite{castro-giraldez_microwave_2010}. All specimens will undergo the same standardized handling and measurement procedures. The study will focus on fresh, chilled, never-frozen pork to reduce the possible influence of different storage treatments on bio-capacitance measurements.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.55\textwidth]{fig3-1.png}
+	\caption{Pork Loin (Longissimus thoracis et lumborum)}
+	\label{fig: figure3.1}
+\end{figure}
+
+\subsection{Immature Group (Piglets)}
+\label{sec: 3.2.1}
+
+Piglets represent the immature biological age category of swine, typically harvested at approximately 6 to 12 weeks (1.5 to 3 months) of age with a live slaughter weight of 20 to 30 kilograms (or less than 25 kg for younger weaners). At this early stage of physiological development, their skeletal muscles are still developing, characterized by small muscle fiber cross-sectional areas, high total moisture content, negligible intramuscular fat, and immature connective tissue composed primarily of heat-soluble collagen with minimal cross-linking. In the Philippines, piglets within this weight and age range are predominantly raised for the lechon market, where younger and smaller pigs are preferred for whole-roasted pork.
+
+\subsection{Prime (Market Pigs)}
+\label{sec: 3.2.2}
+
+Regular market pigs, or commercial fatteners, represent the prime biological age category of swine and are raised primarily for standard commercial pork production. These animals are typically slaughtered at approximately 5 to 7 months (20 to 28 weeks) of age, upon reaching a live market weight of 90 to 120 kilograms. At this stage, their skeletal muscles have reached physiological maturity with hypertrophied muscle fibers, increased muscle mass, moderate intramuscular fat deposition (marbling), and partially soluble collagen cross-linking. Regular market pigs are the primary source of fresh retail pork cuts and primal portions, harvested at the optimal inflection point between carcass yield and meat tenderness.
+
+\subsection{Mature (Cull Sows)}
+\label{sec: 3.2.3}
+
+\textbf{}Cull sows represent the mature biological age category of swine, consisting of fully developed female pigs typically over 18 months (1.5 to 3+ years) of age and exceeding 150 to 200 kilograms in live weight. These animals are permanently removed from breeding operations due to declining reproductive performance, structural lameness, health conditions, or advanced chronological age. Having undergone an extended period of physiological maturation, cull sows exhibit maximally hypertrophied muscle fibers, lower overall moisture percentage, substantial fat accumulation, and dense, heat-insoluble pyridinoline collagen cross-links that increase meat toughness. Because of these mature tissue characteristics, pork obtained from cull sows is primarily utilized in secondary meat processing, such as sausages, longganisa, and comminuted or canned meat products.
+
+\section{System Design}
+\label{sec: 3.3}
+
+The system design outlines how the hardware and software components work together to enable non-invasive assessment using bio-capacitance sensing. This section presents the overall architecture, detailing the flow of data from the sensing module to the final classification display and wireless data interface.
+
+The hardware design focuses on the electrode interface, capacitance measurement circuitry, onboard graphical display, power management system, and the ESP32 microcontroller responsible for system control, data preprocessing, and wireless transmission. Together, these components form a compact, self-contained, and ergonomic device that delivers real-time visual feedback while maintaining high portability and measurement precision.
+
+\subsection{Hardware Design}
+\label{sec: 3.3.1}
+
+This section presents the major hardware components of the proposed non-invasive porcine biological age classification system and their functions.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-2.png}
+	\caption{Exploded View with Labels of the Device}
+	\label{fig: figure3.2}
+\end{figure}
+
+(1) ESP32 Microcontroller. The ESP32 serves as the main controller of the device. It receives capacitance measurements from the FDC1004 through I\textsuperscript{2}C communication, processes temperature and contact-force readings, controls the circular display, and transmits measurement data to the mobile application through Bluetooth Low Energy (BLE).
+
+(2) FDC1004 Capacitance-to-Digital Converter. The FDC1004 measures capacitance changes detected through the sensing electrode and converts them into digital values. It communicates with the ESP32 through the I\textsuperscript{2}C interface, allowing the microcontroller to acquire capacitance measurements for processing and classification. (3) Interdigitated Electrode (IDE). The IDE serves as the non-invasive sensing interface of the device. Its interlocking electrode pattern generates an electric field that interacts with the pork tissue. Changes in the electrical properties of the tissue affect the measured capacitance without requiring the electrode to penetrate the sample.
+
+(4) MLX90614 Infrared Temperature Sensor. The MLX90614 measures the surface temperature of the pork specimen without physical contact. It communicates with the ESP32 through the I\textsuperscript{2}C interface, providing temperature readings used to verify standardized thermal conditions during measurement.
+
+(5) FSR402 Force-Sensitive Resistor. The FSR402 detects the mechanical contact force applied when the sensing probe is pressed against the pork sample. It provides an analog signal to the ESP32's analog-to-digital converter (ADC), allowing the system to confirm consistent electrode-to-tissue contact pressure before accepting capacitance readings.
+
+(6) 1.28-Inch Circular RGB Display (GC9A01). The GC9A01 display provides a local interface for viewing the device's operating status, capacitance measurements, temperature readings, and connection information. It communicates with the ESP32 through a Serial Peripheral Interface (SPI).
+
+(7) 7.4 V LiPo Battery. The battery serves as the proposed portable power source of the device. It supplies electrical energy to the system through the power regulation circuitry, allowing operation without a continuous external power connection.
+
+(8) Type C 2S 15W Boost Charger Module IP2326 . The charging and protection circuit will provide the appropriate charging method and electrical protection for the selected LiPo battery. Its final configuration will be determined according to the battery voltage and number of cells.
+
+(9) DC-DC Buck Converter. The buck converter reduces the battery voltage to a regulated 5 V output for compatible components. The system will also provide the required 3.3 V supply to components operating at that voltage, including the FDC1004. (10) Power Switch. The power switch controls the electrical supply to the device, allowing the user to turn the system on and off.
+
+(11) Push Button. The push button serves as the manual control for initiating a capacitance measurement session. Pressing the button instructs the ESP32 to begin the measurement procedure when the required operating conditions are satisfied.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-3.png}
+	\caption{Left-side view with Dimensions of the Device}
+	\label{fig: figure3.3}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.86\textwidth]{fig3-4.png}
+	\caption{Right-side view with Dimensions of the Device}
+	\label{fig: figure3.4}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.92\textwidth]{fig3-5.png}
+	\caption{Top and Bottom View with Dimensions of the Device}
+	\label{fig: figure3.5}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-6.png}
+	\caption{Front and Rear View with Dimensions of the Device}
+	\label{fig: figure3.6}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-7.png}
+	\caption{Schematic Diagram of the Device}
+	\label{fig: figure3.7}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-8.png}
+	\caption{System Block Diagram}
+	\label{fig: figure3.8}
+\end{figure}
+
+\subsection{Software Design}
+\label{sec: 3.3.2}
+
+This section describes the software components responsible for controlling the sensing hardware, processing measurements, transmitting data, and classifying porcine meat according to biological age category.
+
+(1) ESP32 Firmware. The firmware controls the hardware components and manages the measurement procedure. It initializes the FDC1004, MLX90614, FSR402, and circular display. During testing, it acquires capacitance, temperature, and contact-force readings, performs basic filtering and baseline correction, and prepares the measurements for BLE transmission.
+
+(2) Bluetooth Low Energy (BLE) Communication. BLE provides wireless communication between the ESP32 and the mobile application. The ESP32 transmits the acquired measurement data to the connected mobile device, allowing the application to display and process the readings without requiring a wired connection.
+
+(3) Machine-Learning Classification Module. The classification module uses the selected trained model to determine whether the pork specimen belongs to the immature, prime, or mature biological age category. The representative capacitance value obtained from five repeated measurements will serve as the primary classification input. The model will generate a predicted category based on patterns learned from the experimental dataset.
+
+(4) Flutter Mobile Application. The Flutter application provides the user interface for connecting to the sensing device, receiving measurement data, displaying capacitance and temperature readings, and presenting classification results. It will also allow users to save and review previous measurements.
+
+(5) Data Logging and Storage Module. The data logging module records the acquired capacitance measurements, specimen information, measurement timestamps, and classification results. SQLite is proposed for local storage, enabling the application to retrieve previous assessments without requiring an internet connection.
+
+The software components will operate together to support the measurement process, from sensor initialization and data acquisition to biological age classification and result storage.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.88\textwidth]{fig3-9.png}
+	\caption{Onboarding Pages}
+	\label{fig: figure3.9}
+\end{figure}
+
+The onboarding page introduces users to the core function of the mobile application AI-powered bio-capacitance sensing for porcine biological age assessment. When the app is launched for the first time, a system prompt appears asking the user to enable Bluetooth, which is required to pair with the ESP32-based sensing device. Users may choose either to allow or deny this permission, with successful pairing enabling real-time data transmission from the hardware. After reviewing the introductory screens, users proceed by tapping the “Get Started” button (1), which transitions them into the main interface of the application. This onboarding flow ensures that first-time users understand the purpose of the system and complete the necessary permission setup before taking measurements
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.4\textwidth]{fig3-10.png}
+	\caption{Homepage}
+	\label{fig: figure3.10}
+\end{figure}
+
+The homepage interface is organized into seven key elements for clear and efficient interpretation of the device output. (1) The top section displays the current connection status of the module, confirming whether the sensing device is actively paired with the application. (2) The central gauge visualizes the received signal strength in dBm, enabling users to verify communication quality. (3) Directly below the gauge is the signal strength description, which provides a clear interpretation of the dBm reading by indicating how strong or weak the connection is. (4) A dedicated Start Assessment button allows the user to start a new measurement session. (5) The View History option provides access to previously logged assessments for traceability and comparative analysis. (6) The View Samples button routes the user to the page that shows the saved samples and their corresponding readings. (7) The Settings button at the top right provides access to the application settings. This structured interface ensures that users can quickly view device connectivity, signal reliability, and the resulting data.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.96\textwidth]{fig3-11.png}
+	\caption{Evaluation Page}
+	\label{fig: figure3.11}
+\end{figure}
+
+The system acquires the Capacitance Reading (1) in picofarads (pF), which serves as the primary input. Next, the interface verifies the reading's reliability by displaying the Contact Pressure status (2). The machine learning outcome is then visually presented to the user through an Evaluation Card (3) categorized by biological age class (e.g., "PIGLET") and displayed alongside a visual representation of the sample. For data management, the user can use the Save Result button (4) to log the current assessment or initiate a New Test (5) to begin another reading. Additionally, the back button at the top left ensures seamless navigation within the system.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.36\textwidth]{fig3-12.png}
+	\caption{Data Management and Saving Options}
+	\label{fig: figure3.12}
+\end{figure}
+
+If the user decides to save the result, a dialogue box will appear presenting the available save options. The dialogue box is separated into two sections; the first section includes a text field (1) where the user can enter a custom label for the sample being evaluated and save (2) it as a new sample. The second section includes a button (3) that will display another dialogue box containing existing samples where the current result can be appended. Each saved sample can contain one or multiple readings, and each reading will have a unique ID.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.4\textwidth]{fig3-13.png}
+	\caption{Readings History}
+	\label{fig: figure3.13}
+\end{figure}
+
+The Readings History interface provides a comprehensive and persistent record of all bio-capacitance tests, serving as a vital tool for longitudinal analysis and quality control tracking. The interface includes sorting options at the top, enabling users to reorder records by date (1), sample (2), or category (3), which enhances data accessibility and comparison. Readings are organized chronologically under date groupings (5), which also display the total number of readings taken that day (4). Each individual reading record displays detailed information, including the capacitance value, the sample label, the time the measurement was taken, a unique reading ID, and a color-coded status tag indicating the classification (e.g., PIGLET, MARKET PIG, CULL SOW). By linking every electrical measurement to a clear classification, the Readings History page allows users to efficiently review, verify, and track the progression of past assessments with clarity and consistency.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fig3-14.png}
+	\caption{Utility and Settings Page}
+	\label{fig: figure3.14}
+\end{figure}
+
+The application provides dedicated screens for both application configuration and device pairing. The Model Selection screen provides the necessary configuration for the application's inference engine, allowing users to choose between different machine learning models such as XGBoost (1), Random Forest (2), or Support Vector Machine (3). Once a model is selected, the user can apply the new configuration using the Save Changes button (4). For hardware connectivity, the Bluetooth Scanner screen searches for nearby equipment, visually indicated by an active scanning animation (7). The system identifies specific Bluetooth devices as sensors displayed in the available devices list (8) using device IDs defined in the sensor device’s firmware. A dedicated button (9) at the bottom of the screen allows the user to stop or restart the scanning process for available Bluetooth devices.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.37\textwidth]{fig3-15.png}
+	\caption{Model Selection Page}
+	\label{fig: figure3.15}
+\end{figure}
+
+The Model Selection page allows the user to select the machine learning model to use for inference. Users can choose between available models—such as XGBoost (1), Random Forest (2), and Support Vector Machine (3)using the provided radio buttons. Different metrics for each machine learning model are displayed to provide insights on the accuracy, inference speed, and overall performance of the model in classifying pork age category. Finally, a Save Changes button (4) allows the user to apply the chosen machine learning model for future assessments.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.33\textwidth]{fig3-16.png}
+	\caption{Configuration Settings}
+	\label{fig: figure3.16}
+\end{figure}
+
+Figure shows the configuration page for data retention, measurement, and connectivity settings. Under the Data Retention section (1), the user can choose how many days unsaved readings will be retained in local storage using the three dedicated option buttons (1 day, 2 days, or 3 days). In the Measurement section (2), the user can use toggle switches to customize the assessment display. This includes showing the baseline capacitance value for compensation, the differential pF to display changes from the baseline, and the stability indicator to require a stable contact signal during readings. Under the Connectivity section (3), the user can configure Bluetooth behavior, such as enabling auto-connect to the last paired scanner and choosing whether to connect automatically upon app launch. Finally, a Save Changes button (4) at the bottom allows the user to apply and store their updated configurations
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\textwidth]{fig3-17.png}
+	\caption{Sample(s) Readings Screen}
+	\label{fig: figure3.17}
+\end{figure}
+
+Figure shows the pages for displaying saved capacitance readings across three primary interfaces. On the main Samples page (left), a summary header displays the total number of samples and saved readings (1). Users can locate specific records using the search bar (2). Each sample is listed as a selectable entry (3) that routes to its specific readings visualization page. A Generate CSV button (4) is also available here to export the bulk data. When a sample is selected, the user is taken to the Sample readings page (middle). The most recent measurement is highlighted at the top as the latest reading (5). Users can toggle between viewing formats using the List (6) and Graph (7) buttons. In the active List view, historical readings are displayed chronologically—newest first (8) with each entry detailing the capacitance value, time taken, and classification. A Generate CSV button (also labeled 5 in the mockup) is provided at the bottom to export this specific sample's data. If the user selects the Graph toggle (11), the interface switches to a visual layout (right). The latest reading remains visible at the top (9), while the List toggle (10) becomes inactive. The data is displayed as a continuous line graph (12), visualizing the capacitance measurement trend over time. Below the graph, an illustrative model threshold legend (13) provides the specific pF ranges that define each classification category (e.g., Piglet, Market pig, Cull sow). Finally, a dedicated Generate CSV button (14) allows the user to export the data directly from the graph view.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.96\textwidth]{fig3-18.png}
+	\caption{Mobile Application Operation Flowchart}
+	\label{fig: figure3.18}
+\end{figure}
+
+\section{Experimental Setup}
+\label{sec: 3.4}
+
+The experimental setup will be established to facilitate the systematic acquisition, transmission, processing, storage, and analysis of bio-capacitance measurements obtained from porcine meat samples.
+
+All specimens will be handled and measured under comparable conditions to reduce variations associated with temperature, storage history, anatomical location, and measurement procedures. The experimental setup will consist of pork sample selection,hardware setup, software setup, data transmission and analysis setup, and data storage setup.
+
+\subsection{Pork Sample Selection}
+\label{sec: 3.4.1}
+
+\textbf{}The researchers will employ purposive sampling to obtain pork specimens representing the three biological age categories. A total of ninety (90) pork samples will be targeted, consisting of thirty (30) specimens from each category. Each specimen will preferably originate from a different identifiable source animal, resulting in a target of ninety dependent pigs. If multiple specimens are obtained from the same animal, their relationship will be documented, and the specimens will not be treated as dependent biological observations. The researchers will select samples with verifiable biological age-category information. Available farm records will be examined to determine the chronological age and relevant production characteristics of each source animal.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{4.66cm} >{\raggedright\arraybackslash}p{4.66cm} >{\raggedright\arraybackslash}p{4.63cm} }
+	\caption{Pork Sample Distribution}
+	\label{tab: table3.2}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Target Specimens} & \textbf{Preferred dependent source pigs} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Target Specimens} & \textbf{Preferred dependent source pigs} \\
+	\midrule
+	\endhead
+	Immature (Piglets) & 30 & 30 \\[5pt]
+	Prime (Regular Market Meat) & 30 & 30 \\[5pt]
+	Mature (Cull Sows) & 30 & 30 \\[5pt]
+	Total & 90 & 90 \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+To reduce variation in the collected electrical measurements, the researchers will aim to obtain pork specimens from the same anatomical region, preferably the loin muscle. Each specimen will be assigned a unique identification code linked to the corresponding source animal. The selected pork samples will undergo standardized preparation and handling before measurement. The study will utilize fresh, chilled specimens that have not undergone freezing and thawing. Refrigerated storage at approximately 4°C and a consistent post-mortem measurement interval will be considered as provisional experimental conditions, subject to pilot testing and sample availability. During testing, the tissue temperature, time elapsed after slaughter, measurement location, and relevant handling conditions will be recorded. The sensing electrode will be positioned consistently according to the finalized probe configuration. Each pork specimen will undergo five repeated bio-capacitance measurements to assess measurement stability and repeatability.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{3.38cm} >{\raggedright\arraybackslash}p{3.38cm} >{\raggedright\arraybackslash}p{3.38cm} >{\raggedright\arraybackslash}p{3.38cm} }
+	\caption{Bio-Capacitance Measurement Distribution}
+	\label{tab: table3.3}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Pork Specimens} & \textbf{Repeated readings per specimen} & \textbf{Total Readings} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Pork Specimens} & \textbf{Repeated readings per specimen} & \textbf{Total Readings} \\
+	\midrule
+	\endhead
+	Immature & 30 & 5 & 150 \\[5pt]
+	Prime & 30 & 5 & 150 \\[5pt]
+	Mature & 30 & 5 & 150 \\[5pt]
+	Total & 90 & - & 450 \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+The repeated readings will be used to examine measurement repeatability and obtain representative electrical features for each specimen. These readings will not be considered additional dependent biological samples.
+
+An initial pilot test involving a limited number of samples from each category will be conducted before the main experiment to determine whether the selected measurement procedures produce stable and usable capacitance readings.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-19.png}
+	\caption{Hardware Setup}
+	\label{fig: figure3.19}
+\end{figure}
+
+\subsection{Hardware Setup}
+\label{sec: 3.4.2}
+
+\textbf{}The hardware setup will consist of the interdigitated electrode (IDE), FDC1004 capacitance-to-digital converter, ESP32 microcontroller, MLX90614 temperature sensor, FSR402 force sensor, GC9A01 circular display, and portable power supply.
+
+The IDE will be connected to the FDC1004, which will measure changes in capacitance when the electrode is placed against the pork specimen. The FDC1004 will transmit the digital capacitance readings to the ESP32 through I\textsuperscript{2}C communication. The MLX90614 will monitor the specimen's surface temperature, while the FSR402 will monitor the force applied during probe contact.
+
+The ESP32 will coordinate data acquisition, process the sensor readings, and display the measurement status on the GC9A01 screen through SPI communication. The acquired data will be transmitted to the mobile application through BLE.
+
+Before testing, the device will undergo initialization and baseline calibration. During each measurement session, the sensing probe will be positioned at the designated measurement location, and the specimen will undergo five repeated capacitance measurements. The measurements will be accepted according to the established contact and stability conditions.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.92\textwidth]{fig3-19b.png}
+	\caption{Hardware Measurement Process Flowchart}
+	\label{fig: figure3.19b}
+\end{figure}
+
+\subsection{Software Setup}
+\label{sec: 3.4.3}
+
+\textbf{}The software setup will consist of the ESP32 firmware, BLE communication interface, Flutter mobile application, machine-learning classification module, and local data storage system. Upon startup, the ESP32 firmware will initialize the connected sensors and perform the required baseline calibration. When a measurement session is initiated, the firmware will acquire capacitance readings from the FDC1004 and supporting measurements from the temperature and force sensors. The acquired values will undergo basic filtering and validation before transmission. The processed readings will be transmitted to the Flutter mobile application through BLE. The application will receive and organize the measurements under the corresponding specimen identification code. Five repeated readings will be used to calculate the representative capacitance value for classification. The selected machine-learning model will analyze the processed measurement and generate a predicted biological age category. The application will display the classification result and provide an option to save the assessment in the local database.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.63\textwidth]{fig3-20.png}
+	\caption{Software Setup Process}
+	\label{fig: figure3.20}
+\end{figure}
+
+\subsection{Data Transmission and Analysis Setup}
+\label{sec: 3.4.4}
+
+\textbf{}The data transmission process will begin when the ESP32 receives capacitance measurements from the FDC1004 through I\textsuperscript{2}C communication. The firmware will perform baseline correction, filtering, and measurement validation before preparing the accepted readings for wireless transmission.
+
+The processed measurements will be transmitted to the Flutter mobile application through Bluetooth Low Energy (BLE). Each transmission will contain the relevant capacitance value, measurement identifier, and status information required for associating the reading with its corresponding specimen.
+
+Upon reception, the mobile application will organize the five repeated capacitance measurements and calculate a representative mean value. The selected machine-learning model will use this value to predict whether the specimen belongs to the immature, prime, or mature biological age category.
+
+For model development, the collected dataset will undergo preprocessing, training, and validation. The selected model will be evaluated using previously unseen specimens, and its predictions will be compared with verified biological age labels to determine accuracy, precision, recall, and F1-score.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\textwidth]{fig3-21.png}
+	\caption{Data Transmission and Storage Process Flowchart}
+	\label{fig: figure3.21}
+\end{figure}
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{3.99cm} >{\raggedright\arraybackslash}p{10.37cm} }
+	\caption{Data Fields in Transmission and Analysis}
+	\label{tab: table3.4}\\
+	\toprule
+	\textbf{Data} & \textbf{Description} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Data} & \textbf{Description} \\
+	\midrule
+	\endhead
+	Measurement ID & Unique identifier of the reading \\[5pt]
+	Capacitance & Measured electrical capacitance in pF \\[5pt]
+	Temperature & Surface temperature of the specimen °C \\[5pt]
+	Contact Status & Indicates whether the probe contact meets the required condition \\[5pt]
+	Timestamp & Date and Time of measurement \\[5pt]
+	Specimen ID & Identifier of the tested pork sample \\[5pt]
+	Predicted Category & Immature, Prime, or Mature \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+\subsection{Data Storage Setup}
+\label{sec: 3.4.5}
+
+The Flutter mobile application will use a local SQLite database to store the acquired bio-capacitance measurements and classification results. The database will allow the researchers to organize, retrieve, and review recorded assessments.
+
+Each stored record will contain the specimen identification code, source-animal identifier, capacitance measurements, temperature readings, measurement timestamp, verified biological age category, and predicted classification.
+
+The five repeated measurements obtained from one specimen will be linked to the same specimen identification code. This arrangement will allow the researchers to examine measurement repeatability and maintain accurate specimen records.
+
+The application will provide a history interface for retrieving previous assessments. The recorded data may also be exported into a structured format, such as CSV, for further analysis and documentation of the experimental results.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{6.92cm} >{\raggedright\arraybackslash}p{7.44cm} }
+	\caption{Data Fields in SQLite Storage}
+	\label{tab: table3.5}\\
+	\toprule
+	\textbf{Field} & \textbf{Description} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Field} & \textbf{Description} \\
+	\midrule
+	\endhead
+	Animal ID & Identifier of the source Pig \\[5pt]
+	Specimen ID & Identifier of the pork specimen \\[5pt]
+	Reading ID & Unique measurement identifier \\[5pt]
+	Raw capacitance & Original measured capacitance \\[5pt]
+	Processed capacitance & Capacitance after preprocessing \\[5pt]
+	Temperature & Specimen surface temperature \\[5pt]
+	Measurement number & Repeated measurement number (1-3) \\[5pt]
+	Timestamp & Date and Time of measurement \\[5pt]
+	Verified category & Actual biological age classification \\[5pt]
+	Predicted category & Classification generated by the model \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+\section{Criteria for Labeling Pork Age Category}
+\label{sec: 3.5}
+
+To establish reliable reference labels for training and evaluating the machine learning models, each pork specimen will be assigned to one of three biological age categories: immature (piglets), prime (regular market pigs), or mature (cull sows). The labels will be determined using verified information about the source animal, including available farm records, chronological age, production history, live weight when available, and reproductive status. These criteria are based on the differences in growth stage and production purpose \cite{matias_genetic_2023}, \cite{liao_carcass_2025}, \cite{herskin_housing_2016}. The immature category will include pork specimens obtained from piglets whose early stage of development is supported by available records. When documented, the source animal's live weight and production purpose may be used as additional supporting information, particularly for pigs raised for the lechon market \cite{matias_genetic_2023}. The prime category will include specimens obtained from regular market pigs raised for commercial pork production. Their classification will be supported by farm or production records, including their market-weight status and live weight when available \cite{liao_carcass_2025}. The mature category will include specimens obtained from mature female pigs previously used for breeding and subsequently removed from the breeding herd. Their classification as cull sows will be verified through available farm records, particularly reproductive history and culling status \cite{herskin_housing_2016}. Before measurement, each specimen will be assigned a unique identification code linked to the verified category and source-animal information. Specimens with insufficient or conflicting records to establish their category reliably will not be included in the labeled dataset. The assigned labels will be retained throughout data acquisition, preprocessing, and machine learning model development. The five repeated capacitance measurements obtained from one specimen will inherit the same reference label and will not be treated as separate biological samples. During model evaluation, measurements originating from the same source animal will remain within the same dataset partition to prevent data leakage. This labeling procedure will provide a consistent reference for examining differences in bio-capacitance measurements among the three pork categories and evaluating the model's ability to classify previously unseen specimens.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{2.62cm} >{\raggedright\arraybackslash}p{2.62cm} >{\raggedright\arraybackslash}p{2.62cm} >{\raggedright\arraybackslash}p{2.62cm} >{\raggedright\arraybackslash}p{2.62cm} }
+	\caption{Criteria for Labeling Pork Age Category}
+	\label{tab: table3.6}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Target Swine Group} & \textbf{Age Range} & \textbf{Typical Live Weight} & \textbf{Production \& Reproductive Status} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Biological Age Category} & \textbf{Target Swine Group} & \textbf{Age Range} & \textbf{Typical Live Weight} & \textbf{Production \& Reproductive Status} \\
+	\midrule
+	\endhead
+	Immature & Piglets & 1.5 to 3 months & 20 to 30 kg & Early developmental stage; harvested specifically for whole-roasted pork \textit{(lechon)} production \\[5pt]
+	Prime & Regular Market Pigs (Fatteners) & 5 to 7 months & 90 to 120 kg & Commercial grower-finisher stage; raised for standard retail pork production \\[5pt]
+	Mature & Mature Cull Sows & > 18 months & > 200 kg & Adult female pigs previously used for breeding and permanently removed from the herd \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+\section{Machine Learning Models for Bio-Capacitance–Based Age Categories Selection}
+\label{sec: 3.6}
+
+This section presents the machine learning models that will be considered for classifying pork samples according to the biological age category of the source pig. The classification process will use capacitance measurements obtained from the sensing electrode through the FDC1004 capacitance-to-digital converter and collected by the ESP32 microcontroller. Each specimen will be assigned a reference label based on the criteria discussed in Section 3.5. The study will consider four supervised classification algorithms: Support Vector Machine (SVM), Random Forest (RF), Extreme Gradient Boosting (XGBoost) and k-Nearest Neighbors (k-NN). These models will be evaluated to determine their suitability for identifying patterns in the collected bio-capacitance measurements and distinguishing among immature, prime, and mature pork categories. Since the FDC1004 operates at a fixed excitation frequency, the initial classification will focus on capacitance measurements collected under standardized measurement conditions rather than multi-frequency electrical characteristics. Five repeated readings will be obtained from each specimen to assess measurement repeatability. The mean of these readings will serve as the primary capacitance feature for representing each specimen. The resulting dataset will contain one representative record for each dependent pork specimen, with the verified biological age category serving as the target label.
+
+\subsection{Support Vector Machine (SVM)}
+\label{sec: 3.6.1}
+
+Support Vector Machine is a supervised machine learning algorithm that classifies samples by identifying a decision boundary that separates different categories. It determines a boundary that maximizes the margin between classes, allowing the model to distinguish groups based on their input features. SVM can use different kernel functions, such as the linear and radial basis function (RBF) kernels, to represent linear or nonlinear decision boundaries. In this study, SVM will be evaluated to determine whether the capacitance measurements contain patterns that can distinguish pork from piglets, regular market pigs, and mature cull sows. The RBF kernel will be considered because the relationship between tissue characteristics and measured capacitance may not be strictly linear. The model's regularization parameter and kernel parameters will be selected through validation using the training dataset. Because SVM is sensitive to differences in feature scales, numerical scaling will be applied when necessary. The scaling parameters will be estimated using the training data only and then applied to the validation and testing data. The performance of SVM will be compared with the other candidate models to determine whether it provides reliable classification results for the three biological age categories.
+
+\subsection{Random Forest}
+\label{sec: 3.6.2}
+
+Random Forest is a supervised machine learning algorithm that combines multiple decision trees to classify data. Each tree is trained using randomly selected training samples and a subset of input features. The final classification is determined by combining the predictions of the individual trees through majority voting. This approach can identify nonlinear relationships between input features and target categories while reducing the risk of overfitting compared with relying on a single decision tree.In this study, Random Forest will be evaluated to determine whether the collected bio-capacitance measurements can distinguish pork samples from piglets, regular market pigs, and mature cull sows. The algorithm will analyze the capacitance data and identify patterns that may be associated with the three biological age categories. The number of trees, maximum tree depth, and other relevant parameters will be selected through cross-validation using the training dataset.The trained model will be evaluated using the reserved testing dataset, which will not be used during training or parameter selection. Its classification results will be compared with those of Support Vector Machine and k-Nearest Neighbors using accuracy, precision, recall, F1-score, and a confusion matrix. This comparison will help determine whether Random Forest is suitable for classifying pork according to the biological age category of the source pig.
+
+\subsection{Extreme Gradient Boosting (XGBoost)}
+\label{sec: 3.6.3}
+
+Extreme Gradient Boosting (XGBoost) is a supervised ensemble learning algorithm based on gradient-boosted decision trees. Unlike Random Forest, which builds independent trees in parallel through bootstrap aggregation, XGBoost constructs decision trees sequentially, with each new tree trained to minimize the residual classification errors of the preceding iterations using gradient descent. It incorporates built-in L1 and L2 regularization terms to control model complexity and reduce the risk of overfitting on small-to-moderate tabular datasets. In this study, XGBoost will be evaluated to determine whether sequential error correction improves classification performance on the collected bio-capacitance measurements compared with single-margin and bagging classifiers. Key hyperparameters, including learning rate, maximum tree depth, and number of estimators, will be tuned using five-fold cross-validation within the training partition. Its performance on the reserved testing dataset will be compared against SVM, Random Forest, and k-NN using accuracy, precision, recall, F1-score, and a confusion matrix.
+
+\subsection{k-Nearest Neighbors (k-NN)}
+\label{sec: 3.6.4}
+
+k-Nearest Neighbors is a supervised classification algorithm that predicts the category of a new sample by identifying the closest samples in the training dataset. The algorithm calculates the distance between the new sample and the available training samples, selects the nearest (k) neighbors, and assigns the category with the majority vote among those neighbors.
+
+The Euclidean distance between a sample (x) and a training observation ($x_i$) can be expressed as (3.1):
+
+\begin{equation}
+	d(x, x_i) = \sqrt{\sum_{j=1}^{p} (x_j - x_{ij})^2}
+	\tag{3.1}
+	\label{eqn: 3.1}
+\end{equation}
+
+where ($d(x, x_i)$ represents the distance between the two observations, (p) is the number of input features, ($x_j$) is a feature value of the sample being classified, and ($x_{ij}$) is the corresponding feature value of the training observation.
+
+In this study, k-NN will be considered to determine whether samples with similar capacitance characteristics belong to the same biological age category. Since the algorithm relies on distance calculations, feature scaling will be applied when appropriate to prevent differences in numerical scale from disproportionately affecting the results. The number of neighbors and the distance settings will be selected through validation using the training dataset. The model's predicted categories will be compared with the verified reference labels to assess its ability to distinguish the three pork categories. Its performance will be compared with SVM and Random Forest to determine whether distance-based classification is suitable for the collected measurements.
+
+\subsection{Model Training and Selection}
+\label{sec: 3.6.5}
+
+The four candidate models will be developed using the labeled dataset containing the representative capacitance measurements and verified biological age categories. Before model training, the data will be checked for missing values, invalid measurements, and inconsistencies in specimen identification. The Five repeated readings for each specimen will be summarized to obtain a representative mean capacitance value. The original readings will also be retained for separate analysis of measurement repeatability. To prevent data leakage, the specimen-level dataset will be separated into training and testing partitions before model selection. Approximately 80\% of the dependent specimens will be allocated to training, while the remaining 20\% will be reserved for final testing. The partition will be stratified to preserve the representation of the immature, prime, and mature categories. If multiple specimens are obtained from the same source animal, all related specimens will be assigned to the same partition. Five-fold cross-validation within the training partition will be used to compare the candidate models and select suitable parameter settings. During cross-validation, the training partition will be divided into five subsets. The model will be trained on four subsets and validated on the remaining subset, with the process repeated until every subset has served as the validation subset. The average validation results will be used to compare the models and select the final configuration. The selected model will then be evaluated using the reserved testing partition, which will remain separate from model training and parameter selection. Its performance will be assessed using accuracy, precision, recall, F1-score, and a confusion matrix. The model with the most suitable combination of classification performance and consistency will be considered for the proposed pork biological age classification system. The final results will also be interpreted in relation to the number of dependent specimens and the limitations of the collected dataset.
+
+\subsection{Statistical Analysis}
+\label{sec: 3.6.6}
+
+Statistical analysis will be conducted to examine whether the measured capacitance values differ among the three biological age categories. The mean capacitance of each specimen will be used as the primary measurement for comparing the immature, prime, and mature groups. This analysis will help determine whether the collected measurements show observable differences among the categories before considering the classification results. One-way Analysis of Variance (ANOVA) will be considered if the data satisfy its assumptions, including the relevant distribution and variance conditions. If these assumptions are not sufficiently met, the Kruskal-Wallis test will be considered as a nonparametric alternative. When the overall test indicates a statistically significant difference, an appropriate post hoc test will be used to identify which categories differ from one another. The significance level will be set at 0.05. The statistical results will be interpreted alongside the machine learning results. A statistically significant difference in group measurements may indicate that the categories differ in their measured capacitance, but it does not by itself establish that the classification system can accurately identify individual pork samples. The classification results will therefore remain the primary basis for evaluating the model's ability to distinguish the three biological age categories.
+
+\section{Existing Libraries Used for Implementation}
+\label{sec: 3.7}
+
+The hardware and software libraries will support the communication between the sensing components and the processing unit, as well as the acquisition, organization, and analysis of electrical measurement data.
+
+Python is proposed as the primary programming language for data processing and machine-learning implementation because of its support for numerical computation, structured data management, and machine-learning algorithms.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{2.29cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{8.55cm} }
+	\caption{Software and Hardware Libraries}
+	\label{tab: table3.7}\\
+	\toprule
+	\textbf{Library} & \textbf{Author} & \textbf{Application} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Library} & \textbf{Author} & \textbf{Application} \\
+	\midrule
+	\endhead
+	Wire.h & Nicholas Zambetti & Handles I\textsuperscript{2}C communication between the ESP32 and compatible sensors \\[5pt]
+	Protocentral FDC1004 & Ashwin Whitchurch & Reads capacitance measurements from the FDC1004 \\[5pt]
+	MLX90614 driver & Limor Fried & Reading surface temperature \\[5pt]
+	TFT\_eSPI & Bodmer & Controls the GC9A01 circular display \\[5pt]
+	ESP32 BLE library & Neil Kolban & Enables BLE communication between the ESP32 and mobile application. \\[5pt]
+	flutter\_blue\_ plus & Chip Weinberger & Connects the Flutter application to the ESP32 through BLE. \\[5pt]
+	sqflite & Tekartik & Stores and retrieves measurements using SQLite. \\[5pt]
+	NumPy & Travis E. Oliphant & Performs numerical calculations on capacitance measurements. \\[5pt]
+	Pandas & Wes McKinney & Organizes and preprocesses the experimental dataset. \\[5pt]
+	Scikit-learn & David Cournapeau & Trains and evaluates SVM, Random Forest, and k-NN models \\[5pt]
+	XGBoost & Tianqi Chen (DMLC) & Trains and evaluates the Extreme Gradient Boosting classification model \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}
+
+\subsection{AI-Based Porcine Biological Age Classification Models}
+\label{sec: 3.7.1}
+
+The machine-learning component will utilize existing libraries for developing, training, validating, and evaluating classification models using the collected bio-capacitance measurements.
+
+Scikit-learn is proposed as the primary machine-learning library because it provides established tools for supervised classification, data preprocessing, model selection, and performance evaluation.
+
+The researchers propose to utilize Visual Studio Code (VS Code) as the development environment for implementing and evaluating the machine-learning classification models using Python. Scikit-learn will provide the necessary modules for developing Support Vector Machine (SVM), Random Forest (RF), and k-Nearest Neighbors (k-NN) classifiers. The same library will support data preprocessing, model selection, cross-validation, and performance evaluation. Table 3.6 presents the proposed software application, machine-learning libraries, their developers, and their functions in the study.
+
+\begin{spacing}{1.0}
+\begin{longtable}{ >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}p{2.08cm} >{\raggedright\arraybackslash}p{4.88cm} }
+	\caption{Machine Learning Libraries}
+	\label{tab: table3.8}\\
+	\toprule
+	\textbf{Software Application} & \textbf{Library} & \textbf{Author} & \textbf{Application} \\
+	\midrule
+	\endfirsthead
+	\caption[]{(continued)}\\
+	\toprule
+	\textbf{Software Application} & \textbf{Library} & \textbf{Author} & \textbf{Application} \\
+	\midrule
+	\endhead
+	Visual Studio Code (VS Code) & Scikit-learn — Support Vector Classifier & David Cournapeau & Implementation of the SVM classification model \\[5pt]
+	Visual Studio Code (VS Code) & Scikit-learn — Random Forest Classifier & David Cournapeau & Implementation of the Random Forest classification model \\[5pt]
+	Visual Studio Code (VS Code) & Scikit-learn — K-Neighbors Classifier & David Cournapeau & Implementation of the k-NN classification model \\[5pt]
+	Visual Studio Code (VS Code) & Scikit-learn — Preprocessing & David Cournapeau & Numerical scaling and transformation of input features \\[5pt]
+	Visual Studio Code (VS Code) & Scikit-learn — Model Selection & David Cournapeau & Group-aware dataset partitioning, cross-validation, and model selection \\[5pt]
+	Visual Studio Code (VS Code) & Scikit-learn — Metrics & David Cournapeau & Accuracy, precision, recall, F1-score, and confusion matrix \\[5pt]
+	\bottomrule
+\end{longtable}
+\end{spacing}

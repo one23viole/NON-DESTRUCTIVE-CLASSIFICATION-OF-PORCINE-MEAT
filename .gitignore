@@ -1,0 +1,33 @@
+# LaTeX / biber build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.lof
+*.lot
+*.toc
+*.out
+*.run.xml
+*.syc
+*.suc
+*.sym
+*.sub
+*.tks
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+build/
+
+# compiled PDFs (rebuild from source)
+*.pdf
+
+# build logs from the test builds
+pass*.txt
+biber.txt
+
+# template leftovers not used by this thesis
+My Library.bib
+PID.bib
+UPD-CoE-Thesis-Template.tex
+*.bak
