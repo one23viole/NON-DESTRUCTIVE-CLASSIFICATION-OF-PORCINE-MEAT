@@ -1,0 +1,51 @@
+// Replacement for thesis Fig 3.8 (System Block Diagram).
+// Render: dot -Tsvg block_diagram.dot -o block_diagram.svg && rsvg-convert -b white -z 3 block_diagram.svg -o block_diagram.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=13, nodesep=0.28, ranksep=0.9, splines=ortho, pad=0.25, newrank=true];
+  node  [shape=box, fontname="Helvetica", fontsize=11, margin="0.14,0.07", width=2.1];
+  edge  [arrowsize=0.7, penwidth=1.0, fontname="Helvetica", fontsize=11];
+
+  subgraph cluster_power {
+    label="Power"; style=rounded; color=gray45; fontsize=12;
+    usb  [label="USB-C 5 V input"];
+    chg  [label="IP2326 2S charger"];
+    bat  [label="2S LiPo 7.4 V (protected)"];
+    sw   [label="Power switch (+ fuse, opt.)"];
+    buck [label="DC-DC buck, 5.0 V out"];
+    buck -> sw -> bat -> chg -> usb [dir=back];
+  }
+
+  subgraph cluster_sense {
+    label="Sensing"; style=rounded; color=gray45; fontsize=12;
+    ide [label="Interdigitated electrode (IDE)\n+ comb to CIN1, − comb to GND"];
+    fdc [label="FDC1004 capacitance-to-\ndigital converter  [I²C 0x50]"];
+    mlx [label="MLX90614 IR temperature\nsensor  [I²C 0x5A]"];
+    fsr [label="FSR402 force sensor\n+ 10 kΩ divider  [ADC, GPIO34]"];
+    btn [label="Measure button  [GPIO27]"];
+  }
+
+  subgraph cluster_proc {
+    label="Control and display"; style=rounded; color=gray45; fontsize=12;
+    esp [label="ESP32 (NodeMCU-32S)\n\nfirmware: acquisition,\nfiltering, baseline\ncorrection, contact and\ntemperature checks", height=2.2];
+    lcd [label="GC9A01 1.28 in round LCD\n[SPI]"];
+  }
+
+  subgraph cluster_app {
+    label="Mobile application (Flutter)"; style=rounded; color=gray45; fontsize=12;
+    ble [label="BLE receiver"];
+    ml  [label="ML classifier\n(model selected in the app)"];
+    db  [label="SQLite storage"];
+    db -> ml -> ble [dir=back];
+  }
+
+  ide -> fdc;
+  fdc -> esp; mlx -> esp; fsr -> esp; btn -> esp;
+  esp -> lcd;
+  esp -> ble [xlabel="Bluetooth LE"];
+  buck -> esp [style=dashed];
+
+  {rank=same; usb; chg; bat; sw; buck; ide}
+  {rank=same; fdc; mlx; fsr; btn}
+  {rank=same; esp}
+  {rank=same; lcd; ble; ml; db}
+}
