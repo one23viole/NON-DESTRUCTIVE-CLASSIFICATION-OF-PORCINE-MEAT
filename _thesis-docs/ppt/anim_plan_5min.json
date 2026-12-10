@@ -1,0 +1,469 @@
+{
+  "slides": {
+    "1": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "kicker",
+          "effect": "fade",
+          "delay": 0,
+          "dur": 400
+        },
+        {
+          "name": "wordmark",
+          "effect": "float",
+          "delay": 150,
+          "dur": 600
+        },
+        {
+          "name": "@title",
+          "effect": "fade",
+          "delay": 300,
+          "dur": 600
+        },
+        {
+          "name": "!!cat0",
+          "effect": "zoom",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "!!pig0",
+          "effect": "zoom",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl0",
+          "effect": "fade",
+          "delay": 550,
+          "dur": 400
+        },
+        {
+          "name": "!!cat1",
+          "effect": "zoom",
+          "delay": 600,
+          "dur": 450
+        },
+        {
+          "name": "!!pig1",
+          "effect": "zoom",
+          "delay": 600,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl1",
+          "effect": "fade",
+          "delay": 750,
+          "dur": 400
+        },
+        {
+          "name": "!!cat2",
+          "effect": "zoom",
+          "delay": 800,
+          "dur": 450
+        },
+        {
+          "name": "!!pig2",
+          "effect": "zoom",
+          "delay": 800,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl2",
+          "effect": "fade",
+          "delay": 950,
+          "dur": 400
+        },
+        {
+          "name": "names",
+          "effect": "fade",
+          "delay": 1100,
+          "dur": 500
+        },
+        {
+          "name": "school",
+          "effect": "fade",
+          "delay": 1300,
+          "dur": 500
+        }
+      ]
+    },
+    "2": {
+      "transition": "morph",
+      "anims": [
+        {
+          "name": "detail0",
+          "effect": "float",
+          "delay": 150,
+          "dur": 500
+        },
+        {
+          "name": "detail1",
+          "effect": "float",
+          "delay": 350,
+          "dur": 500
+        },
+        {
+          "name": "detail2",
+          "effect": "float",
+          "delay": 550,
+          "dur": 500
+        },
+        {
+          "name": "question",
+          "effect": "float",
+          "delay": 900,
+          "dur": 600
+        }
+      ]
+    },
+    "3": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "problem0",
+          "effect": "float",
+          "delay": 0,
+          "dur": 500
+        },
+        {
+          "name": "problem1",
+          "effect": "float",
+          "delay": 250,
+          "dur": 500
+        },
+        {
+          "name": "problem2",
+          "effect": "float",
+          "delay": 500,
+          "dur": 500
+        },
+        {
+          "name": "gap",
+          "effect": "zoom",
+          "delay": 900,
+          "dur": 600
+        }
+      ]
+    },
+    "4": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "obj0card",
+          "effect": "fade",
+          "delay": 0,
+          "dur": 400
+        },
+        {
+          "name": "obj0num",
+          "effect": "zoom",
+          "delay": 100,
+          "dur": 450
+        },
+        {
+          "name": "obj0txt",
+          "effect": "float",
+          "delay": 200,
+          "dur": 500
+        },
+        {
+          "name": "obj1card",
+          "effect": "fade",
+          "delay": 300,
+          "dur": 400
+        },
+        {
+          "name": "obj1num",
+          "effect": "zoom",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "obj1txt",
+          "effect": "float",
+          "delay": 500,
+          "dur": 500
+        },
+        {
+          "name": "obj2card",
+          "effect": "fade",
+          "delay": 600,
+          "dur": 400
+        },
+        {
+          "name": "obj2num",
+          "effect": "zoom",
+          "delay": 700,
+          "dur": 450
+        },
+        {
+          "name": "obj2txt",
+          "effect": "float",
+          "delay": 800,
+          "dur": 500
+        }
+      ]
+    },
+    "5": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "device",
+          "effect": "fade",
+          "delay": 0,
+          "dur": 600
+        },
+        {
+          "name": "step0",
+          "effect": "float",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "step1",
+          "effect": "float",
+          "delay": 620,
+          "dur": 450
+        },
+        {
+          "name": "step2",
+          "effect": "float",
+          "delay": 840,
+          "dur": 450
+        },
+        {
+          "name": "step3",
+          "effect": "float",
+          "delay": 1060,
+          "dur": 450
+        },
+        {
+          "name": "step4",
+          "effect": "float",
+          "delay": 1280,
+          "dur": 450
+        },
+        {
+          "name": "step5",
+          "effect": "float",
+          "delay": 1500,
+          "dur": 450
+        }
+      ]
+    },
+    "6": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "stat0",
+          "effect": "zoom",
+          "delay": 0,
+          "dur": 450
+        },
+        {
+          "name": "stat1",
+          "effect": "zoom",
+          "delay": 220,
+          "dur": 450
+        },
+        {
+          "name": "stat2",
+          "effect": "zoom",
+          "delay": 440,
+          "dur": 450
+        },
+        {
+          "name": "stat3",
+          "effect": "zoom",
+          "delay": 660,
+          "dur": 450
+        },
+        {
+          "name": "setup",
+          "effect": "fade",
+          "delay": 900,
+          "dur": 600
+        }
+      ]
+    },
+    "7": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "model0",
+          "effect": "zoom",
+          "delay": 0,
+          "dur": 400
+        },
+        {
+          "name": "model1",
+          "effect": "zoom",
+          "delay": 180,
+          "dur": 400
+        },
+        {
+          "name": "model2",
+          "effect": "zoom",
+          "delay": 360,
+          "dur": 400
+        },
+        {
+          "name": "model3",
+          "effect": "zoom",
+          "delay": 540,
+          "dur": 400
+        },
+        {
+          "name": "models",
+          "effect": "fade",
+          "delay": 0,
+          "dur": 300
+        },
+        {
+          "name": "splitlbl",
+          "effect": "fade",
+          "delay": 800,
+          "dur": 300
+        },
+        {
+          "name": "split",
+          "effect": "wipe",
+          "delay": 900,
+          "dur": 800
+        },
+        {
+          "name": "eval0",
+          "effect": "float",
+          "delay": 1800,
+          "dur": 500
+        },
+        {
+          "name": "eval1",
+          "effect": "float",
+          "delay": 2050,
+          "dur": 500
+        }
+      ]
+    },
+    "8": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "scope",
+          "effect": "float",
+          "delay": 0,
+          "dur": 500
+        },
+        {
+          "name": "limits",
+          "effect": "float",
+          "delay": 300,
+          "dur": 500
+        },
+        {
+          "name": "benefit0",
+          "effect": "zoom",
+          "delay": 900,
+          "dur": 400
+        },
+        {
+          "name": "benefit1",
+          "effect": "zoom",
+          "delay": 1080,
+          "dur": 400
+        },
+        {
+          "name": "benefit2",
+          "effect": "zoom",
+          "delay": 1260,
+          "dur": 400
+        },
+        {
+          "name": "benefit3",
+          "effect": "zoom",
+          "delay": 1440,
+          "dur": 400
+        },
+        {
+          "name": "benefit",
+          "effect": "fade",
+          "delay": 800,
+          "dur": 300
+        }
+      ]
+    },
+    "9": {
+      "transition": "fade",
+      "anims": [
+        {
+          "name": "welcome",
+          "effect": "fade",
+          "delay": 0,
+          "dur": 500
+        },
+        {
+          "name": "!!cat0",
+          "effect": "zoom",
+          "delay": 200,
+          "dur": 450
+        },
+        {
+          "name": "!!pig0",
+          "effect": "zoom",
+          "delay": 200,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl0",
+          "effect": "fade",
+          "delay": 350,
+          "dur": 400
+        },
+        {
+          "name": "!!cat1",
+          "effect": "zoom",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "!!pig1",
+          "effect": "zoom",
+          "delay": 400,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl1",
+          "effect": "fade",
+          "delay": 550,
+          "dur": 400
+        },
+        {
+          "name": "!!cat2",
+          "effect": "zoom",
+          "delay": 600,
+          "dur": 450
+        },
+        {
+          "name": "!!pig2",
+          "effect": "zoom",
+          "delay": 600,
+          "dur": 450
+        },
+        {
+          "name": "!!lbl2",
+          "effect": "fade",
+          "delay": 750,
+          "dur": 400
+        },
+        {
+          "name": "names",
+          "effect": "fade",
+          "delay": 900,
+          "dur": 500
+        }
+      ]
+    }
+  }
+}

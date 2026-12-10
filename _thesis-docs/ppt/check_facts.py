@@ -1,8 +1,11 @@
 """Check that the numbers and names on the slides also appear in the thesis source.
 
-Run from _thesis-docs/ppt:   python3 check_facts.py
+Run from _thesis-docs/ppt:
+    python3 check_facts.py                                   # full deck
+    python3 check_facts.py MEATRICS_Mock_Proposal_5min.pptx  # 5-minute deck
 Needs python-pptx (pip install python-pptx).
-Each line prints OK or MISSING with where the fact was looked for.
+A fact fails only if it is on the slides but not in the source; facts a deck
+does not show are listed as "not shown".
 """
 import os, re, sys
 from pptx import Presentation
@@ -15,7 +18,7 @@ TEX = "".join(open(os.path.join(DOCS, "main", f), encoding="utf-8").read()
 COVER = open(os.path.join(DOCS, "preliminaries", "coverpage.tex"), encoding="utf-8").read()
 KICAD = open(os.path.join(REPO, "kicad", "build.py"), encoding="utf-8").read() if os.path.exists(os.path.join(REPO, "kicad", "build.py")) else ""
 
-deck = Presentation(os.path.join(HERE, "MEATRICS_Mock_Proposal.pptx"))
+deck = Presentation(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "MEATRICS_Mock_Proposal.pptx"))
 slides = []
 for shp_slide in deck.slides:
     t = []
@@ -30,19 +33,19 @@ DECK = " ".join(slides)
 def norm(s):
     return re.sub(r"\s+", " ", s.replace("~", " ").replace("\\%", "%")).lower()
 
-# (text on the slide, text that must appear in the source, which source)
+# (ways the fact is written on slides, text that must appear in the source, which source)
 FACTS = [
     ("90", "ninety (90) pork specimens", TEX),
     ("30 per category", "thirty (30) specimens per category", TEX),
     ("450", "& 450", TEX),
     ("25 kHz", "25 kHz", TEX),
-    ("1.5 to 3 months", "1.5 to 3 months", TEX),
-    ("20 to 30 kg", "20 to 30 kg", TEX),
-    ("5 to 7 months", "5 to 7 months", TEX),
-    ("90 to 120 kg", "90 to 120 kg", TEX),
-    ("> 18 months", "> 18 months", TEX),
+    (["1.5 to 3 months", "1.5–3 months"], "1.5 to 3 months", TEX),
+    (["20 to 30 kg", "20–30 kg"], "20 to 30 kg", TEX),
+    (["5 to 7 months", "5–7 months"], "5 to 7 months", TEX),
+    (["90 to 120 kg", "90–120 kg"], "90 to 120 kg", TEX),
+    (["> 18 months", "> 18 months"], "> 18 months", TEX),
     ("> 200 kg", "> 200 kg", TEX),
-    ("80 / 20", "80\\% of the dependent specimens", TEX),
+    (["80 / 20", "80% for training"], "80\\% of the dependent specimens", TEX),
     ("α = 0.05", "significance level will be set at 0.05", TEX),
     ("4 °C", "4°C", TEX),
     ("7.4 V", "7.4 V LiPo Battery", TEX),
@@ -58,13 +61,14 @@ FACTS = [
     ("GPIO27", "GPIO27", KICAD),
 ]
 
-bad = 0
+bad = shown = 0
 for on_slide, in_src, src in FACTS:
-    a = norm(on_slide) in norm(DECK)
+    forms = on_slide if isinstance(on_slide, list) else [on_slide]
+    a = any(norm(f) in norm(DECK) for f in forms)
     b = norm(in_src) in norm(src)
-    status = "OK" if a and b else "MISSING"
-    bad += status != "OK"
-    where = "slides" if not a else "source"
-    print(f"{status:8s} {on_slide!r:34s} slide={'yes' if a else 'no ':3s} source={'yes' if b else 'no'}")
-print(f"\n{len(FACTS) - bad}/{len(FACTS)} facts found on both sides")
+    status = ("OK" if b else "MISSING") if a else "not shown"
+    shown += a
+    bad += a and not b
+    print(f"{status:9s} {forms[0]!r:34s} source={'yes' if b else 'no'}")
+print(f"\n{shown - bad}/{shown} facts shown on the slides match the source")
 sys.exit(1 if bad else 0)

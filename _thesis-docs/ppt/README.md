@@ -1,15 +1,27 @@
-# Mock proposal deck
+# Mock proposal decks
 
-`MEATRICS_Mock_Proposal.pptx`: 33 slides, 16:9, built from Chapters 1–3 of the manuscript. Every slide has speaker notes taken from the paper.
+- `MEATRICS_Mock_Proposal.pptx`: full version, 33 slides, built from Chapters 1–3. Every slide has speaker notes taken from the paper.
+- `MEATRICS_Mock_Proposal_5min.pptx`: 5-minute version, 9 slides, with animations. The speaker notes are a timed script of about 610 words (about 4.7 minutes at a calm pace).
+
+## Animations in the 5-minute deck
+
+- Each slide's elements build in automatically after the slide appears (float in, zoom, wipe and fade, staggered over 1.3 to 2.6 seconds). The presenter only clicks to change slides.
+- Slides fade into each other. Slide 1 to slide 2 uses **Morph**: the three category circles on the title slide glide into the columns of slide 2. Morph needs PowerPoint 2019 or Microsoft 365; Google Slides, Keynote and older PowerPoint show a plain fade there instead.
+- Animations play only in Slide Show mode (F5).
+- To change an effect, use PowerPoint's Animation Pane, or edit `anim("name", effect, delay, duration)` in `build_deck_5min.js` and rebuild.
 
 | File | What it is |
 | --- | --- |
-| `MEATRICS_Mock_Proposal.pptx` | The deck. Edit it directly in PowerPoint if you like. |
+| `MEATRICS_Mock_Proposal.pptx` | Full deck. Edit it directly in PowerPoint if you like. |
+| `MEATRICS_Mock_Proposal_5min.pptx` | 5-minute deck with animations |
 | `assets/` | Figures copied from `images/methodology` and `kicad/figures`, with white borders trimmed |
-| `build_deck.js` | Script that generates the deck (pptxgenjs) |
+| `build_deck.js` | Script that generates the full deck (pptxgenjs) |
+| `build_deck_5min.js` | Script that generates the 5-minute deck and its animation plan |
+| `add_animations.py` | Adds the entrance animations and transitions from `anim_plan_5min.json` to the .pptx |
+| `anim_plan_5min.json` | Which object animates on which slide, with what effect and timing |
 | `prepare_assets.py` | Script that copies and trims the figures into `assets/` |
 | `theme.json` | Deck colors and fonts (Cambria headings, Calibri body) |
-| `check_facts.py` | Checks that the numbers and names on the slides also appear in the .tex source |
+| `check_facts.py` | Checks that the numbers and names on a deck's slides also appear in the .tex source |
 
 ## Rebuild after changing the paper
 
@@ -21,9 +33,14 @@ python3 prepare_assets.py ../.. assets
 npm install pptxgenjs react react-dom react-icons sharp
 node build_deck.js
 python3 check_facts.py        # pip install python-pptx
+
+# 5-minute deck (add_animations.py needs lxml: pip install lxml)
+node build_deck_5min.js
+python3 add_animations.py MEATRICS_Mock_Proposal_5min.pptx anim_plan_5min.json
+python3 check_facts.py MEATRICS_Mock_Proposal_5min.pptx
 ```
 
-`build_deck.js` leaves the theme colors at Office defaults unless `APPLY_THEME` points at the pptx skill's `apply_theme.js`. The committed .pptx already has the theme applied.
+Both build scripts leave the theme colors at Office defaults unless `APPLY_THEME` points at the pptx skill's `apply_theme.js`. The .pptx files here already have the theme applied.
 
 ## What the deck uses that the manuscript does not yet
 
